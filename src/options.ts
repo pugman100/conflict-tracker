@@ -2,10 +2,10 @@
 
 export const TOPICS = [
   'Money',
-  'Unmet expectations',
   'Love interests',
   'Contracts/agreements',
   'Lack of respect',
+  'Unmet expectations',
   'Lack of time and attention',
   'Division of work',
   'Who gets to decide',
@@ -22,6 +22,7 @@ export const PEOPLE = [
   'Shop employee',
   'Telephone salesperson',
   'Neighbour',
+  'Other',
 ] as const
 
 export const TRIGGERS = ['Stress', 'Tiredness', 'Hunger', 'Alcohol/drugs', 'Hormones'] as const

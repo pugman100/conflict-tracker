@@ -44,11 +44,17 @@ export default function NewConflict() {
     db.conflicts.get(editingId).then((c) => {
       if (c) {
         setD(c)
+        setOtherChosen(!(PEOPLE as readonly string[]).includes(c.withWhom) || c.withWhom === 'Other')
         setWhen(c.date === today() ? 'today' : c.date === yesterday() ? 'yesterday' : 'pick')
       }
       setLoaded(true)
     })
   }, [editingId])
+
+  // "Other" is stored as the text the user typed, so it shows up by name in the reports.
+  const isOther = d.withWhom !== '' && !(PEOPLE as readonly string[]).includes(d.withWhom)
+  const [otherChosen, setOtherChosen] = useState(false)
+  const otherText = d.withWhom === 'Other' ? '' : isOther ? d.withWhom : ''
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((prev) => ({ ...prev, [k]: v }))
 
@@ -132,7 +138,24 @@ export default function NewConflict() {
       {step === 2 && (
         <>
           <h1>Who was it with?</h1>
-          <SingleChoice options={PEOPLE} value={d.withWhom || null} onChange={(v) => set('withWhom', v)} />
+          <SingleChoice
+            options={PEOPLE}
+            value={otherChosen ? 'Other' : (d.withWhom as (typeof PEOPLE)[number]) || null}
+            onChange={(v) => {
+              setOtherChosen(v === 'Other')
+              set('withWhom', v === 'Other' ? otherText || 'Other' : v)
+            }}
+          />
+          {otherChosen && (
+            <input
+              className="other-input"
+              placeholder="Who? (optional)"
+              maxLength={40}
+              autoFocus
+              value={otherText}
+              onChange={(e) => set('withWhom', e.target.value.trim() ? e.target.value : 'Other')}
+            />
+          )}
         </>
       )}
 
@@ -163,7 +186,7 @@ export default function NewConflict() {
         <>
           <h1>How did it end?</h1>
           <YesNo label="Did it reach a resolution?" value={d.resolved} onChange={(v) => set('resolved', v)} />
-          <YesNo label="Are you happy with it?" value={d.happyWithOutcome} onChange={(v) => set('happyWithOutcome', v)} />
+          <YesNo label="Are you satisfied?" value={d.happyWithOutcome} onChange={(v) => set('happyWithOutcome', v)} />
           <YesNo
             label="Do you think the other party is satisfied?"
             value={d.otherSatisfied}

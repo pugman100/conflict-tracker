@@ -35,11 +35,17 @@ export default function Settings() {
       <section className="card">
         <h2>Your privacy</h2>
         <p>
-          This app has no server and no accounts. Your profile and every argument you record are
-          stored only in this browser on this device. Deleting the app or clearing browser data
-          removes them, so keep a backup.
+          This app has no server and no accounts, so your data will never leave your device. No one
+          but you will see your data.
+        </p>
+        <p>
+          Your profile and every argument you record are stored only in this browser on this
+          device. We recommend that you keep a backup, because deleting the app or clearing browser
+          data would delete your data if you don't have a backup. The button below helps you add a
+          backup.
         </p>
       </section>
+      <BackupPanel />
       <section className="card">
         <h2>Protect your data</h2>
         <p className="muted">
@@ -54,7 +60,6 @@ export default function Settings() {
           </button>
         )}
       </section>
-      <BackupPanel />
     </>
   )
 }

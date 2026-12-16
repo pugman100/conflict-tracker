@@ -31,7 +31,7 @@ export default function ConflictDetail() {
     ['Who started it', starter[c.startedBy]],
     ['Triggers', c.triggers.length ? c.triggers.join(', ') : 'None noted'],
     ['Resolved', yn(c.resolved)],
-    ['Happy with it', yn(c.happyWithOutcome)],
+    ['Satisfied', yn(c.happyWithOutcome)],
     ['Other party satisfied', yn(c.otherSatisfied)],
     ['How it ended', c.endings.length ? c.endings.join(', ') : 'Not answered'],
   ]
