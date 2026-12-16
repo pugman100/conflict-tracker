@@ -214,11 +214,11 @@ export default function NewConflict() {
 
       <div className="survey-foot">
         <button
-          className="button button-primary"
+          className="button button-accent button-next"
           disabled={!canContinue}
           onClick={() => (last ? save() : setStep(step + 1))}
         >
-          {last ? (editingId !== undefined ? 'Save changes' : 'Save') : 'Next'}
+          {last ? (editingId !== undefined ? 'Save changes' : 'Save') : 'Next  →'}
         </button>
       </div>
     </div>

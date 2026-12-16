@@ -186,9 +186,14 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--w
 .notes { min-height: 40vh; resize: vertical; line-height: 1.6; }
 .survey-foot {
   position: sticky;
-  bottom: calc(var(--tabbar-h) + 16px + env(safe-area-inset-bottom));
-  margin-top: 32px;
+  bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+  margin: 24px -24px 0;
+  padding: 28px 24px 16px;
+  /* Dark fade behind the button so it never blends into the answer cards. */
+  background: linear-gradient(to bottom, rgb(79 99 103 / 0), var(--storm) 45%);
 }
+.button-next { font-size: 1.05rem; font-weight: 700; box-shadow: 0 6px 18px rgb(0 0 0 / 0.25); white-space: pre; }
+.button-next:disabled { opacity: 0.45; box-shadow: none; }
 
 /* Archive and detail */
 .month { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--eyebrow); margin: 28px 0 10px; }
