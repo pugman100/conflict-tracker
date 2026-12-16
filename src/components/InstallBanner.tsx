@@ -44,13 +44,7 @@ export default function InstallBanner() {
         <ol className="install-steps">
           <li>
             <div>
-              In Safari, tap the <b>•••</b> button next to the address bar.
-              <small>On older iPhones, skip this step: the Share button is right in the bottom bar.</small>
-              <Pic><MoreGlyph /></Pic>
-            </div>
-          </li>
-          <li>
-            <div>Tap <b>Share</b>.
+              Tap the <b>Share</b> button in Safari's bottom bar.
               <Pic><ShareGlyph /></Pic>
             </div>
           </li>
@@ -63,8 +57,9 @@ export default function InstallBanner() {
           </li>
           <li>
             <div>
-              Tap <b>Add</b>. The name and icon are already filled in, so there's nothing to type.
-              <Pic><AddButton /></Pic>
+              Leave <b>Open as Web App</b> switched on and tap <b>Add</b>. The name and icon are already
+              filled in, so there's nothing to type.
+              <Pic wide><AddSheet /></Pic>
             </div>
           </li>
         </ol>
@@ -78,13 +73,6 @@ function Pic({ children, wide }: { children: React.ReactNode; wide?: boolean }) 
 }
 
 const BLUE = '#0a84ff'
-
-const MoreGlyph = () => (
-  <svg width="40" height="40" viewBox="0 0 40 40">
-    <circle cx="20" cy="20" r="17" fill="#f2f2f7" />
-    {[12, 20, 28].map((x) => <circle key={x} cx={x} cy="20" r="2.4" fill="#1c1c1e" />)}
-  </svg>
-)
 
 const ShareGlyph = () => (
   <svg width="40" height="40" viewBox="0 0 40 40" fill="none" stroke={BLUE} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
@@ -104,8 +92,13 @@ const MenuRow = () => (
   </svg>
 )
 
-const AddButton = () => (
-  <svg width="48" height="40" viewBox="0 0 48 40">
-    <text x="24" y="25" textAnchor="middle" fontSize="15" fontWeight="600" fontFamily="-apple-system, system-ui, sans-serif" fill={BLUE}>Add</text>
+const AddSheet = () => (
+  <svg width="190" height="40" viewBox="0 0 190 40" fontFamily="-apple-system, system-ui, sans-serif">
+    <rect x="1" y="1" width="188" height="38" rx="10" fill="#fff" stroke="#e5e5ea" />
+    <text x="10" y="24.5" fontSize="10.5" fill="#1c1c1e">Open as Web App</text>
+    <rect x="114" y="12" width="28" height="16" rx="8" fill="#34c759" />
+    <circle cx="134" cy="20" r="6.5" fill="#fff" />
+    <rect x="149" y="9" width="35" height="22" rx="11" fill={BLUE} />
+    <text x="166.5" y="24" textAnchor="middle" fontSize="11.5" fontWeight="600" fill="#fff">Add</text>
   </svg>
 )
