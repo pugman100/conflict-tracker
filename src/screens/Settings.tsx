@@ -1,8 +1,13 @@
 import { useEffect, useState } from 'react'
-import { requestPersistentStorage } from '../db.ts'
+import { useLiveQuery } from 'dexie-react-hooks'
+import { db, requestPersistentStorage } from '../db.ts'
+import { ageFrom } from '../dates.ts'
+import ProfileForm from './ProfileForm.tsx'
 
 export default function Settings() {
   const [persisted, setPersisted] = useState<boolean | null>(null)
+  const [editing, setEditing] = useState(false)
+  const profile = useLiveQuery(() => db.profile.get('me'))
 
   useEffect(() => {
     navigator.storage?.persisted?.().then(setPersisted)
@@ -11,6 +16,21 @@ export default function Settings() {
   return (
     <>
       <h1>Settings</h1>
+      {profile && (
+        <section className="card">
+          <h2>Your profile</h2>
+          {editing ? (
+            <ProfileForm existing={profile} onDone={() => setEditing(false)} />
+          ) : (
+            <>
+              <p>
+                {profile.name} · {profile.gender} · {ageFrom(profile.birthYear, profile.birthMonth)} years old
+              </p>
+              <button className="button" onClick={() => setEditing(true)}>Edit profile</button>
+            </>
+          )}
+        </section>
+      )}
       <section className="card">
         <h2>Your privacy</h2>
         <p>

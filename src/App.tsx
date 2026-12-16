@@ -1,4 +1,8 @@
+import { useLiveQuery } from 'dexie-react-hooks'
 import { NavLink, Route, Routes } from 'react-router-dom'
+import { db } from './db.ts'
+import ProfileForm from './screens/ProfileForm.tsx'
+import ConflictDetail from './screens/ConflictDetail.tsx'
 import Home from './screens/Home.tsx'
 import NewConflict from './screens/NewConflict.tsx'
 import Archive from './screens/Archive.tsx'
@@ -14,12 +18,27 @@ const tabs = [
 ]
 
 export default function App() {
+  // null while loading, undefined when there is no profile yet
+  const profile = useLiveQuery(() => db.profile.get('me'), [], null)
+
+  if (profile === null) return null
+  if (profile === undefined)
+    return (
+      <div className="app">
+        <main className="screen">
+          <ProfileForm />
+        </main>
+      </div>
+    )
+
   return (
     <div className="app">
       <main className="screen">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/new" element={<NewConflict />} />
+          <Route path="/edit/:id" element={<NewConflict />} />
+          <Route path="/conflict/:id" element={<ConflictDetail />} />
           <Route path="/archive" element={<Archive />} />
           <Route path="/stats" element={<Stats />} />
           <Route path="/settings" element={<Settings />} />
