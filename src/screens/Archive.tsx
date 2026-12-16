@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { db, type Conflict } from '../db.ts'
 import { formatDate, formatMonth } from '../dates.ts'
+import { ChevronRight } from '../components/Icons.tsx'
 
 export default function Archive() {
   const conflicts = useLiveQuery(() => db.conflicts.orderBy('date').reverse().toArray())
@@ -34,6 +35,7 @@ export default function Archive() {
                     <span className="muted small">{c.topics.join(', ')}</span>
                   </div>
                   <span className="muted small nowrap">{formatDate(c.date)}</span>
+                  <span className="chev"><ChevronRight /></span>
                 </Link>
               </li>
             ))}

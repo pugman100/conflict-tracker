@@ -2,6 +2,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link } from 'react-router-dom'
 import { db } from '../db.ts'
 import { formatDate } from '../dates.ts'
+import { ChevronRight, LockIcon } from '../components/Icons.tsx'
 
 export default function Home() {
   const profile = useLiveQuery(() => db.profile.get('me'))
@@ -10,23 +11,32 @@ export default function Home() {
 
   return (
     <>
-      <h1>Hi{profile ? `, ${profile.name}` : ''}</h1>
+      <p className="eyebrow">Conflict Tracker</p>
+      <h1 className="display">Hi{profile ? `, ${profile.name}` : ''}.</h1>
       <p className="lead">
-        In the heat of an argument it's hard to remember how you got there. Logging it afterwards
-        helps you reflect, heal and spot patterns.
+        It's hard to remember how an argument started. Writing it down afterwards helps you reflect,
+        heal and spot patterns.
       </p>
-      <Link to="/new" className="button button-primary">Record an argument</Link>
-      <div className="card">
-        <div className="stat-number">{count ?? '…'}</div>
-        <div className="muted">arguments recorded so far</div>
-        {latest && (
-          <p className="small">
-            Most recent: <Link to={`/conflict/${latest.id}`}>{latest.withWhom}, {formatDate(latest.date).toLowerCase()}</Link>
-          </p>
-        )}
+
+      <div className="hero">
+        <div className="hero-number">{count ?? '–'}</div>
+        <div className="hero-label">{count === 1 ? 'argument recorded' : 'arguments recorded'}</div>
+        <Link to="/new" className="button button-accent">Record an argument</Link>
       </div>
-      <p className="muted small">
-        🔒 Everything you enter stays on this device. Nothing is sent to a server.
+
+      {latest && (
+        <Link to={`/conflict/${latest.id}`} className="card card-link">
+          <div>
+            <div className="muted small">Most recent</div>
+            <strong>{latest.withWhom}</strong>
+            <div className="muted small">{formatDate(latest.date)}</div>
+          </div>
+          <ChevronRight />
+        </Link>
+      )}
+
+      <p className="privacy-note">
+        <LockIcon /> Everything stays on this device. Nothing is sent to a server.
       </p>
     </>
   )

@@ -3,6 +3,7 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import { db } from './db.ts'
 import ProfileForm from './screens/ProfileForm.tsx'
 import ConflictDetail from './screens/ConflictDetail.tsx'
+import { ArchiveIcon, HomeIcon, PlusIcon, SettingsIcon, StatsIcon } from './components/Icons.tsx'
 import Home from './screens/Home.tsx'
 import NewConflict from './screens/NewConflict.tsx'
 import Archive from './screens/Archive.tsx'
@@ -10,11 +11,11 @@ import Stats from './screens/Stats.tsx'
 import Settings from './screens/Settings.tsx'
 
 const tabs = [
-  { to: '/', label: 'Home', icon: '⌂', end: true },
-  { to: '/archive', label: 'Archive', icon: '☰' },
-  { to: '/new', label: 'Record', icon: '+', primary: true },
-  { to: '/stats', label: 'Stats', icon: '▤' },
-  { to: '/settings', label: 'Settings', icon: '⚙' },
+  { to: '/', label: 'Home', icon: <HomeIcon />, end: true },
+  { to: '/archive', label: 'Archive', icon: <ArchiveIcon /> },
+  { to: '/new', label: 'Record', icon: <PlusIcon />, primary: true },
+  { to: '/stats', label: 'Stats', icon: <StatsIcon /> },
+  { to: '/settings', label: 'Settings', icon: <SettingsIcon /> },
 ]
 
 export default function App() {

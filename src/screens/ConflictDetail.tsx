@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { db } from '../db.ts'
 import { formatDate } from '../dates.ts'
+import { ChevronLeft } from '../components/Icons.tsx'
 
 const yn = (v: boolean | null) => (v === null ? 'Not answered' : v ? 'Yes' : 'No')
 const starter = { me: 'I did', other: 'The other party', both: 'Both of us', unsure: 'Not sure' }
@@ -37,8 +38,9 @@ export default function ConflictDetail() {
 
   return (
     <>
-      <Link to="/archive" className="link">‹ Archive</Link>
+      <Link to="/archive" className="link back"><ChevronLeft /> Archive</Link>
       {justSaved && <div className="toast">Saved. Thanks for taking a moment to reflect.</div>}
+      <p className="eyebrow">{formatDate(c.date)}</p>
       <h1>{c.withWhom}</h1>
       <dl className="card details">
         {rows.map(([k, v]) => (

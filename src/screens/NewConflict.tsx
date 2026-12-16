@@ -3,6 +3,7 @@ import { useNavigate, useParams } from 'react-router-dom'
 import { db, type Conflict } from '../db.ts'
 import { ENDINGS, PEOPLE, TOPICS, TRIGGERS } from '../options.ts'
 import { today, yesterday } from '../dates.ts'
+import { ChevronLeft } from '../components/Icons.tsx'
 import { MultiChoice, SingleChoice, YesNo } from '../components/Choices.tsx'
 
 type Draft = Omit<Conflict, 'id' | 'createdAt' | 'updatedAt'>
@@ -80,10 +81,10 @@ export default function NewConflict() {
     <div className="survey">
       <div className="survey-head">
         <button
-          className="link"
+          className="link back"
           onClick={() => (step === 0 ? navigate(-1) : setStep(step - 1))}
         >
-          ‹ {step === 0 ? 'Cancel' : 'Back'}
+          <ChevronLeft /> {step === 0 ? 'Cancel' : 'Back'}
         </button>
         <span className="muted small">
           {step < 6 ? `Question ${step + 1} of 6` : 'Notes'}

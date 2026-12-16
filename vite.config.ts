@@ -15,8 +15,8 @@ export default defineConfig({
         short_name: 'Conflicts',
         description:
           'Log your arguments, sort the details and reflect on what causes them. Your data never leaves your device.',
-        theme_color: '#2f4858',
-        background_color: '#f7f4ef',
+        theme_color: '#4f6367',
+        background_color: '#eef5db',
         display: 'standalone',
         orientation: 'portrait',
         icons: [
