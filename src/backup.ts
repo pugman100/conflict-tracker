@@ -1,5 +1,6 @@
 import { db, requestPersistentStorage, type Conflict, type Profile } from './db.ts'
 import { today } from './dates.ts'
+import { shareOrDownload } from './shareFile.ts'
 
 const LAST_BACKUP_KEY = 'lastBackupAt'
 const FORMAT = 'conflict-tracker-backup'
@@ -32,34 +33,11 @@ export async function saveBackup(): Promise<'shared' | 'downloaded' | 'cancelled
   const name = `conflict-tracker-backup-${today()}.json`
   const file = new File([JSON.stringify(data, null, 2)], name, { type: 'application/json' })
 
-  let result: 'shared' | 'downloaded' | 'cancelled'
-  if (navigator.canShare?.({ files: [file] })) {
-    try {
-      await navigator.share({ files: [file], title: 'Conflict Tracker backup' })
-      result = 'shared'
-    } catch (e) {
-      if ((e as DOMException).name === 'AbortError') return 'cancelled'
-      download(file)
-      result = 'downloaded'
-    }
-  } else {
-    download(file)
-    result = 'downloaded'
-  }
+  const result = await shareOrDownload(file, 'Conflict Tracker backup')
+  if (result === 'cancelled') return result
   localStorage.setItem(LAST_BACKUP_KEY, data.exportedAt)
   void requestPersistentStorage()
   return result
-}
-
-function download(file: File) {
-  const url = URL.createObjectURL(file)
-  const a = document.createElement('a')
-  a.href = url
-  a.download = file.name
-  document.body.appendChild(a)
-  a.click()
-  a.remove()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 /** Read and check a backup file without changing anything. */

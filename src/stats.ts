@@ -88,3 +88,38 @@ export function ranked(values: string[]): { name: string; count: number }[] {
 
 export const earliest = (cs: Conflict[]) =>
   cs.length ? parseISODate(cs.reduce((m, c) => (c.date < m ? c.date : m), cs[0].date)) : null
+
+/** Counts per week (or per month for long ranges) covering from..to inclusive. */
+export function seriesForRange(cs: Conflict[], from: string, to: string): { unit: 'week' | 'month'; points: Point[] } {
+  const a = parseISODate(from)
+  const b = parseISODate(to)
+  const days = (b.getTime() - a.getTime()) / 86400000
+  const end = new Date(b)
+  end.setDate(end.getDate() + 1)
+  const pts: Point[] = []
+  if (days <= 120) {
+    for (let s = startOfWeek(a); s < end; ) {
+      const e = new Date(s)
+      e.setDate(e.getDate() + 7)
+      pts.push({
+        key: toISODate(s),
+        label: s.toLocaleDateString(undefined, { day: 'numeric', month: 'short' }),
+        longLabel: '',
+        count: between(cs, s < a ? a : s, e > end ? end : e),
+      })
+      s = e
+    }
+    return { unit: 'week', points: pts }
+  }
+  for (let s = new Date(a.getFullYear(), a.getMonth(), 1); s < end; ) {
+    const e = new Date(s.getFullYear(), s.getMonth() + 1, 1)
+    pts.push({
+      key: toISODate(s),
+      label: s.toLocaleDateString(undefined, { month: 'short', year: '2-digit' }),
+      longLabel: '',
+      count: between(cs, s < a ? a : s, e > end ? end : e),
+    })
+    s = e
+  }
+  return { unit: 'month', points: pts }
+}

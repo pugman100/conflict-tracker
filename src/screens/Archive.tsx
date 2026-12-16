@@ -17,7 +17,10 @@ export default function Archive() {
 
   return (
     <>
-      <h1>Archive</h1>
+      <div className="title-row">
+        <h1>Archive</h1>
+        {conflicts.length > 0 && <Link to="/share" className="pill">Share as PDF</Link>}
+      </div>
       {conflicts.length === 0 && (
         <div className="card placeholder">
           Nothing recorded yet. <Link to="/new">Record your first argument</Link>.

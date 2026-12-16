@@ -3,6 +3,7 @@ import { NavLink, Route, Routes } from 'react-router-dom'
 import { db } from './db.ts'
 import ProfileForm from './screens/ProfileForm.tsx'
 import ConflictDetail from './screens/ConflictDetail.tsx'
+import Share from './screens/Share.tsx'
 import { ArchiveIcon, HomeIcon, PlusIcon, SettingsIcon, StatsIcon } from './components/Icons.tsx'
 import Home from './screens/Home.tsx'
 import NewConflict from './screens/NewConflict.tsx'
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="/edit/:id" element={<NewConflict />} />
           <Route path="/conflict/:id" element={<ConflictDetail />} />
           <Route path="/archive" element={<Archive />} />
+          <Route path="/share" element={<Share />} />
           <Route path="/stats" element={<Stats />} />
           <Route path="/settings" element={<Settings />} />
           <Route path="*" element={<Home />} />
