@@ -1,4 +1,5 @@
 import { useLiveQuery } from 'dexie-react-hooks'
+import { backupIsDue } from '../backup.ts'
 import { Link } from 'react-router-dom'
 import { db } from '../db.ts'
 import { formatDate } from '../dates.ts'
@@ -8,6 +9,7 @@ export default function Home() {
   const profile = useLiveQuery(() => db.profile.get('me'))
   const count = useLiveQuery(() => db.conflicts.count())
   const latest = useLiveQuery(() => db.conflicts.orderBy('date').last())
+  const due = useLiveQuery(() => backupIsDue())
 
   return (
     <>
@@ -23,6 +25,13 @@ export default function Home() {
         <div className="hero-label">{count === 1 ? 'argument recorded' : 'arguments recorded'}</div>
         <Link to="/new" className="button button-accent">Record an argument</Link>
       </div>
+
+      {due && (
+        <Link to="/settings" className="banner">
+          <strong>Time for a backup</strong>
+          <span>You have entries that aren't backed up yet. Tap to save a backup file.</span>
+        </Link>
+      )}
 
       {latest && (
         <Link to={`/conflict/${latest.id}`} className="card card-link">

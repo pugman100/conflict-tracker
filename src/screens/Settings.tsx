@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db, requestPersistentStorage } from '../db.ts'
 import { ageFrom } from '../dates.ts'
 import ProfileForm from './ProfileForm.tsx'
+import BackupPanel from '../components/BackupPanel.tsx'
 
 export default function Settings() {
   const [persisted, setPersisted] = useState<boolean | null>(null)
@@ -53,7 +54,7 @@ export default function Settings() {
           </button>
         )}
       </section>
-      <section className="card placeholder">Backup and restore are coming in a later step.</section>
+      <BackupPanel />
     </>
   )
 }
