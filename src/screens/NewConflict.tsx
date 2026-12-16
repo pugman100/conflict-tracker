@@ -38,6 +38,7 @@ export default function NewConflict() {
   const [d, setD] = useState<Draft>(empty)
   const [when, setWhen] = useState<(typeof WHEN)[number]>('today')
   const [loaded, setLoaded] = useState(editingId === undefined)
+  const [otherChosen, setOtherChosen] = useState(false)
 
   useEffect(() => {
     if (editingId === undefined) return
@@ -53,7 +54,6 @@ export default function NewConflict() {
 
   // "Other" is stored as the text the user typed, so it shows up by name in the reports.
   const isOther = d.withWhom !== '' && !(PEOPLE as readonly string[]).includes(d.withWhom)
-  const [otherChosen, setOtherChosen] = useState(false)
   const otherText = d.withWhom === 'Other' ? '' : isOther ? d.withWhom : ''
 
   const set = <K extends keyof Draft>(k: K, v: Draft[K]) => setD((prev) => ({ ...prev, [k]: v }))
