@@ -33,7 +33,7 @@ export default function InstallBanner() {
         <img src={`${import.meta.env.BASE_URL}apple-touch-icon.png`} alt="" className="install-icon" />
         <div className="install-text">
           <strong>Add to your Home Screen</strong>
-          <span>Use Conflict Tracker like an app, full screen and one tap away.</span>
+          <span>Conflict Tracker is designed to be used like an app, full screen and one tap away at all times.</span>
         </div>
         <button className="install-close" aria-label="Close" onClick={dismiss}>×</button>
       </div>
