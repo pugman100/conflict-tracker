@@ -297,3 +297,19 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--w
 .share-summary { font-size: 1.05rem; }
 .share-summary strong { font-size: 1.4rem; color: var(--storm); }
 .row .field { margin-top: 0; }
+
+/* iPhone install banner */
+.install { background: var(--surface); color: var(--ink); border-radius: var(--radius); padding: 16px; margin: 0 0 24px; box-shadow: inset 0 0 0 1.5px var(--sunset), var(--shadow); }
+.install-head { display: flex; gap: 12px; align-items: flex-start; }
+.install-icon { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+.install-text { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+.install-text strong { color: var(--storm); }
+.install-text span { font-size: 0.85rem; color: #5d7275; line-height: 1.4; }
+.install-close { background: none; border: 0; font-size: 1.5rem; line-height: 1; color: #5d7275; padding: 0 4px; cursor: pointer; }
+.install-toggle { margin-top: 12px; width: 100%; padding: 11px; border-radius: 12px; border: 0; background: var(--sunset); color: #2a1513; font: inherit; font-weight: 600; cursor: pointer; }
+.install-steps { list-style: none; counter-reset: s; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.install-steps li { counter-increment: s; display: flex; gap: 12px; align-items: flex-start; font-size: 0.92rem; line-height: 1.4; }
+.install-steps li::before { content: counter(s); width: 22px; height: 22px; flex: none; border-radius: 50%; background: var(--storm); color: #fff; font-size: 0.75rem; font-weight: 700; display: grid; place-items: center; }
+.install-steps small { display: block; color: #5d7275; font-size: 0.8rem; margin-top: 2px; }
+.install-pic { margin-top: 8px; width: 56px; height: 48px; border-radius: 12px; background: #f2f2f7; display: grid; place-items: center; }
+.install-pic.wide { width: 190px; height: auto; background: transparent; }

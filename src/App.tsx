@@ -4,6 +4,7 @@ import { db } from './db.ts'
 import ProfileForm from './screens/ProfileForm.tsx'
 import ConflictDetail from './screens/ConflictDetail.tsx'
 import Share from './screens/Share.tsx'
+import InstallBanner from './components/InstallBanner.tsx'
 import { ArchiveIcon, HomeIcon, PlusIcon, SettingsIcon, StatsIcon } from './components/Icons.tsx'
 import Home from './screens/Home.tsx'
 import NewConflict from './screens/NewConflict.tsx'
@@ -28,6 +29,7 @@ export default function App() {
     return (
       <div className="app">
         <main className="screen">
+          <InstallBanner />
           <ProfileForm />
         </main>
       </div>
@@ -36,6 +38,7 @@ export default function App() {
   return (
     <div className="app">
       <main className="screen">
+        <InstallBanner />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/new" element={<NewConflict />} />
