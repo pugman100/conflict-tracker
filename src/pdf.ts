@@ -49,8 +49,8 @@ export async function buildConflictPdf(
   doc.rect(0, 0, W, 44, 'F')
   doc.setFillColor(...SUNSET)
   doc.rect(M, 36, 18, 1.2, 'F')
-  doc.text(text('Conflict Tracker', 9, [184, 216, 216], 'bold'), M, 14)
-  doc.text(text('Argument report', 22, [238, 245, 219], 'bold'), M, 25)
+  doc.text(text('Conflict Tracker', 14, [184, 216, 216], 'bold'), M, 15)
+  doc.text(text('Report', 22, [238, 245, 219], 'bold'), M, 25.5)
   doc.text(text(`${shortDate(from)} – ${shortDate(to)}`, 10.5, [238, 245, 219]), M, 32)
   if (profile) {
     doc.text(text(profile.name, 10.5, [238, 245, 219]), W - M, 32, { align: 'right' })

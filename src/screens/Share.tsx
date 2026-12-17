@@ -49,7 +49,7 @@ export default function Share() {
     try {
       const items = await db.conflicts.where('date').between(from, to, true, true).toArray()
       const file = await buildConflictPdf(items, from, to, await db.profile.get('me'))
-      const r = await shareOrDownload(file, 'Argument report')
+      const r = await shareOrDownload(file, 'Conflict Tracker report')
       if (r === 'downloaded') setMsg('The PDF was saved to your Downloads folder.')
     } catch (e) {
       setMsg('Something went wrong making the PDF: ' + (e as Error).message)
