@@ -18,3 +18,10 @@ Every push to `main` builds and deploys to GitHub Pages via `.github/workflows/d
 ## Stack
 
 React + TypeScript + Vite, Dexie (IndexedDB) for on-device storage, vite-plugin-pwa so the app can be installed to the home screen. The web code is kept platform-neutral so it can later be wrapped with Capacitor for the App Store and Google Play.
+
+## Project documents
+
+- [Specification](docs/spec.md): the original brief, the app as built, and the data definitions
+- [Backlog](docs/backlog.md): what is planned but not built, and known limits
+- [Decisions](docs/decisions.md) and [history](docs/history.md)
+- [CLAUDE.md](CLAUDE.md): starting point for Claude or anyone else taking over the work
